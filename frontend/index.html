@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber Data Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="glow-bg"></div>
+
+    <header>
+        <h1>🚗 Uber Trip <span class="accent">Analytics</span></h1>
+        <p>Turning raw trip data into interactive insights</p>
+    </header>
+
+    <main class="dashboard">
+        <div class="top-row">
+            <div class="card summary-card">
+                <h3>Average Trip Distance</h3>
+                <div id="avg-distance" class="stat-value">-- <span>miles</span></div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="card chart-card">
+                <h2>Trips by Hour</h2>
+                <canvas id="hourChart"></canvas>
+            </div>
+            <div class="card chart-card">
+                <h2>Trips by Weekday</h2>
+                <canvas id="weekdayChart"></canvas>
+            </div>
+            <div class="card chart-card full-width">
+                <h2>Distribution by Purpose</h2>
+                <div class="chart-purpose-wrapper">
+                    <canvas id="purposeChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="card table-card">
+            <h2>Dataset Preview <span class="sub">(First 10 Rows)</span></h2>
+            <div class="table-wrapper">
+                <table id="data-table">
+                    <thead>
+                        <tr>
+                            <th>Start Date</th>
+                            <th>Category</th>
+                            <th>Start</th>
+                            <th>Stop</th>
+                            <th>Miles</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Data will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
